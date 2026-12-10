@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Contacter la personne · Cartes retrouvées UIDT{% endblock %}
+{% block content %}
+<section class="page-intro"><p class="eyebrow">Carte retrouvée</p><h1>Tu penses que c'est ta carte ?</h1><p>Contacte la personne qui l'a trouvée pour organiser la remise.</p></section>
+<div class="detail-layout">
+  <article class="student-card">
+    <div class="student-card-band">Carte d'étudiant <span>· UIDT</span></div>
+    <div class="student-card-body"><div class="portrait-placeholder" aria-label="Portrait non disponible"><span aria-hidden="true">👤</span></div><div class="student-info"><p class="student-label">Nom</p><h3>{{ annonce["nom"] }}</h3><p class="student-label">UFR / Filière</p><p>{{ annonce["filiere"] or "Non renseignée" }}</p><p class="student-label">Numéro</p><p class="student-number">{{ annonce["numero"]|masquer_numero }}</p></div></div>
+  </article>
+  <section class="contact-panel">
+    <h2>Contacter la personne</h2>
+    <p><strong>Prénom :</strong> {{ annonce["contact_prenom"] or "Étudiant(e) UIDT" }}</p>
+    <p><strong>Téléphone :</strong> {{ annonce["telephone"] }}</p>
+    <p><strong>Lieu de récupération :</strong> {{ annonce["lieu"] }}</p>
+    {% if annonce["date_trouvee"] %}<p><strong>Date trouvée :</strong> {{ annonce["date_trouvee"] }}</p>{% endif %}
+    {% if annonce["precision"] %}<p><strong>Précision :</strong> {{ annonce["precision"] }}</p>{% endif %}
+    <div class="contact-actions"><a class="button button-blue" href="tel:{{ telephone_chiffres }}">Appeler</a><a class="button button-whatsapp" href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div>
+    <div class="proof-reminder"><strong>Avant de récupérer la carte</strong><p>Apporte une pièce d'identité ou un certificat de scolarité pour prouver que la carte est à toi.</p></div>
+  </section>
+</div>
+<a class="back-link" href="{{ url_for('accueil') }}">← Retour à la recherche</a>
+{% endblock %}

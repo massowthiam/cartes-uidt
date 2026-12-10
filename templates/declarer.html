@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Déclarer une carte trouvée · UIDT{% endblock %}
+{% block content %}
+<section class="page-intro"><p class="eyebrow">Merci pour ton geste</p><h1>Déclarer une carte trouvée</h1><p>Remplis les informations lisibles sur la carte et indique comment te joindre.</p></section>
+{% if errors %}<div class="form-errors" role="alert"><strong>Vérifie les informations signalées :</strong><ul>{% for field, message in errors.items() %}<li>{{ message }}</li>{% endfor %}</ul></div>{% endif %}
+<form class="form-panel" method="post" action="{{ url_for('declarer') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="honeypot" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  <fieldset>
+    <legend><span>1</span> Sur la carte</legend>
+    <div class="form-grid">
+      <div class="field"><label for="nom">Nom complet indiqué sur la carte <span class="required">*</span></label><input id="nom" name="nom" required minlength="3" maxlength="120" value="{{ values.get('nom', '') }}">{% if errors.get("nom") %}<small class="field-error">{{ errors["nom"] }}</small>{% endif %}</div>
+      <div class="field"><label for="numero">Numéro de carte</label><input id="numero" name="numero" maxlength="80" value="{{ values.get('numero', '') }}"></div>
+      <div class="field field-full"><label for="filiere">UFR ou filière <span class="muted">(si lisible)</span></label><input id="filiere" name="filiere" maxlength="120" value="{{ values.get('filiere', '') }}"></div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend><span>2</span> Où et quand</legend>
+    <div class="form-grid">
+      <div class="field"><label for="lieu">Lieu où la carte a été trouvée <span class="required">*</span></label><input id="lieu" name="lieu" required maxlength="160" value="{{ values.get('lieu', '') }}">{% if errors.get("lieu") %}<small class="field-error">{{ errors["lieu"] }}</small>{% endif %}</div>
+      <div class="field"><label for="date_trouvee">Date</label><input id="date_trouvee" name="date_trouvee" type="date" max="{{ today }}" value="{{ values.get('date_trouvee', '') }}">{% if errors.get("date_trouvee") %}<small class="field-error">{{ errors["date_trouvee"] }}</small>{% endif %}</div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend><span>3</span> Pour joindre la personne</legend>
+    <div class="form-grid">
+      <div class="field"><label for="contact_prenom">Ton prénom <span class="muted">(facultatif)</span></label><input id="contact_prenom" name="contact_prenom" maxlength="80" value="{{ values.get('contact_prenom', '') }}"></div>
+      <div class="field"><label for="telephone">Téléphone <span class="required">*</span></label><input id="telephone" name="telephone" type="tel" required maxlength="30" inputmode="tel" value="{{ values.get('telephone', '') }}">{% if errors.get("telephone") %}<small class="field-error">{{ errors["telephone"] }}</small>{% endif %}</div>
+      <div class="field field-full"><label for="precision">Précision <span class="muted">(facultatif)</span></label><textarea id="precision" name="precision" rows="3" maxlength="500">{{ values.get('precision', '') }}</textarea></div>
+    </div>
+  </fieldset>
+  <p class="privacy-note">Le numéro de carte est masqué dans les résultats. Ton contact est visible sur la page de détail de l'annonce.</p>
+  <button class="button button-blue" type="submit">Publier l'annonce</button>
+</form>
+{% endblock %}

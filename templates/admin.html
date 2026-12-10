@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Administration · Cartes retrouvées UIDT{% endblock %}
+{% block content %}
+<div class="admin-heading"><div class="page-intro"><p class="eyebrow">Administration</p><h1>Annonces de cartes</h1></div><form method="post" action="{{ url_for('admin_deconnexion') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-outline" type="submit">Se déconnecter</button></form></div>
+{% if annonces %}
+<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Numéro</th><th>Lieu</th><th>Date</th><th>Contact</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+{% for annonce in annonces %}<tr><td>{{ annonce["nom"] }}</td><td>{{ annonce["numero"] or "—" }}</td><td>{{ annonce["lieu"] }}</td><td>{{ annonce["date_trouvee"] or "—" }}</td><td>{{ annonce["contact_prenom"] or "—" }}<br><a href="tel:{{ annonce['telephone'] }}">{{ annonce["telephone"] }}</a></td><td>{% if annonce["statut"] == "rendue" %}<span class="status status-done">Rendue</span>{% else %}<span class="status status-pending">En attente</span>{% endif %}</td><td class="admin-actions">{% if annonce["statut"] != "rendue" %}<form method="post" action="{{ url_for('marquer_rendue', annonce_id=annonce['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-small button-blue" type="submit">Marquer rendue</button></form>{% endif %}<form method="post" action="{{ url_for('supprimer_annonce', annonce_id=annonce['id']) }}" onsubmit="return confirm('Supprimer définitivement cette annonce ?');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-small button-danger" type="submit">Supprimer</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state"><h3>Aucune annonce</h3><p>Les annonces publiées apparaîtront ici.</p></div>{% endif %}
+{% endblock %}

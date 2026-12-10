@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102747">
+  <title>{% block title %}Cartes retrouvées UIDT{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="watermark" aria-hidden="true">Massow Thiam</div>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('accueil') }}">Cartes retrouvées <span>UIDT</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="{{ url_for('accueil') }}">Chercher ma carte</a>
+      <a class="button button-yellow" href="{{ url_for('declarer') }}">J'ai trouvé une carte</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="notice notice-{{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><p>Un service d'entraide pour les étudiants de l'UIDT.</p></footer>
+</body>
+</html>

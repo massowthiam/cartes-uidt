@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Connexion administration · UIDT{% endblock %}
+{% block content %}
+<section class="page-intro"><p class="eyebrow">Administration</p><h1>Connexion</h1><p>Cette page est réservée à l'administration du site.</p></section>
+<form class="form-panel login-panel" method="post" action="{{ url_for('admin_connexion') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if erreur %}<div class="form-errors" role="alert">{{ erreur }}</div>{% endif %}
+  <div class="field"><label for="mot_de_passe">Mot de passe administrateur</label><input id="mot_de_passe" name="mot_de_passe" type="password" required autocomplete="current-password"></div>
+  <button class="button button-blue" type="submit">Se connecter</button>
+</form>
+{% endblock %}

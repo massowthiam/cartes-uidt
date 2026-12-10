@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Chercher une carte · Cartes retrouvées UIDT{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Entraide étudiante · UIDT</p>
+  <h1>Tu as perdu ta carte d'étudiant ? <span>Cherche-la ici.</span></h1>
+  <p>Recherche par nom, nom de famille ou numéro de carte.</p>
+  <form class="search-form" method="get" action="{{ url_for('accueil') }}">
+    <label class="sr-only" for="q">Nom ou numéro de carte</label>
+    <input id="q" name="q" type="search" value="{{ recherche }}" placeholder="Ex. Ndiaye ou 12345" autocomplete="off">
+    <button class="button button-blue" type="submit">Rechercher</button>
+  </form>
+</section>
+<section class="listings">
+  <div class="section-heading">
+    <div><h2>{% if recherche %}Résultats de recherche{% else %}Cartes en attente{% endif %}</h2><p>{{ nombre }} annonce{% if nombre != 1 %}s{% endif %}</p></div>
+    {% if recherche %}<a class="clear-link" href="{{ url_for('accueil') }}">Effacer la recherche</a>{% endif %}
+  </div>
+  {% if annonces %}
+    <div class="card-grid">{% for annonce in annonces %}{% include "_carte.html" %}{% endfor %}</div>
+  {% elif recherche %}
+    <div class="empty-state"><h3>Aucune carte trouvée</h3><p>Vérifie l'orthographe de ta recherche et repasse plus tard.</p></div>
+  {% else %}
+    <div class="empty-state"><h3>Aucune annonce pour le moment</h3><p>Les cartes trouvées apparaîtront ici.</p></div>
+  {% endif %}
+</section>
+{% endblock %}
